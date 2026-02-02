@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card </title>
+       <style>
+        .body{
+            font-family: Arial;
+        }
+        .Container{
+            width: 90%;
+            border: 2px solid black;
+            padding: 20px;
+            margin-top:20px;
+            display: flex;
+            gap:18px;
+            flex-wrap:wrap;
+        }
+        .box{
+          width: 25%;
+        border: 2px solid #333;
+        padding: 15px;
+        text-align: center;
+        background-color: #f2f2f2;
+        border-radius: 5px;
+        }
+       </style>
+</head>
+<body>
+    <b><u><h2>Student Form</h2></u></b>
+    <hr><br>
+        <input type="number" id="id" placeholder="Enter ID">
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="text" id="email" placeholder="Enter Email">
+        
+        <br><br>
+        <button onclick="addStudent()">Add</button>
+        <br><br>
+    <div class ="Container" id="boxContainer">
+    </div>
+
+    <script>
+        function addStudent()
+{
+    let id=document.getElementById("id").value;
+    let name=document.getElementById("name").value;
+
+    if(id === "" || name === "")
+    {
+        alert("Please fill all fields");
+        return;
+    }
+    let box=document.createElement("div");
+    box.className="box";
+    box.innerHTML=`
+    <p><b>ID: </b>${id}</p>
+    <p><b>Name:</b>${name}</p>
+    `;
+
+    document.getElementById("boxContainer").appendChild(box);
+
+    document.getElementById("id").value="";
+    document.getElementById("name").value="";
+}
+    </script>
+</body>
+</html>
